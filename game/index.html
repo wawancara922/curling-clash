@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Curling Clash — 10-End Browser Curling</title>
+<meta name="description" content="A complete 10-end curling match against the AI. Aim, throw, sweep, score. Works fully offline.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1><span class="r">Curling</span> <span class="y">Clash</span></h1>
+  <p>A complete 10-end curling match against the AI — 8 stones each, works offline.</p>
+</header>
+
+<main>
+  <div id="stage">
+    <canvas id="game" width="520" height="860" aria-label="Curling sheet"></canvas>
+    <div id="banner">
+      <h2 id="bannerTitle"></h2>
+      <p id="bannerText"></p>
+      <button id="bannerBtn" class="primary">Continue</button>
+    </div>
+  </div>
+
+  <aside>
+    <section class="card">
+      <h3>Match</h3>
+      <div class="scoreline"><span><span class="dot red"></span>You</span><span class="score" id="scoreYou">0</span></div>
+      <div class="scoreline"><span><span class="dot yellow"></span>AI</span><span class="score" id="scoreAI">0</span></div>
+      <div id="turnInfo"></div>
+    </section>
+
+    <section class="card">
+      <h3>Throw</h3>
+      <div class="hint" style="margin-bottom:8px">
+        Aim with the <b>mouse</b> or <b>Left/Right arrows</b>, then
+        <b>press &amp; hold</b> (mouse, touch, or <kbd>Space</kbd>) to charge
+        power and <b>release</b> to throw.
+      </div>
+      <div id="powerWrap"><div id="powerBar"></div></div>
+      <div class="hint" id="powerLabel" style="margin:6px 0 10px">Power: —</div>
+      <div class="hint" style="margin-bottom:6px">
+        <b>Curl (spin)</b> — the stone bends as it slows. Keys <kbd>Q</kbd>/<kbd>W</kbd>/<kbd>E</kbd>:
+      </div>
+      <div class="row" id="spinRow">
+        <button data-spin="-1">Curl left</button>
+        <button data-spin="0">Straight</button>
+        <button data-spin="1" class="sel">Curl right</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Sweep</h3>
+      <button id="sweepBtn">HOLD TO SWEEP</button>
+      <div class="hint" style="margin-top:8px">
+        While <b>your</b> stone slides, hold this button, hold <kbd>S</kbd> or
+        <kbd>Space</kbd>, or press-and-hold on the ice. Sweeping makes the
+        stone travel <b>farther and straighter</b>.
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Scoreboard</h3>
+      <div style="overflow-x:auto"><table id="board"></table></div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <button id="restartEndBtn">&#8634; Replay end</button>
+        <button id="restartBtn" class="primary">&#9654; New match</button>
+        <button id="soundBtn">Sound on</button>
+      </div>
+      <div class="hint" style="margin-top:8px">Keys: <kbd>R</kbd> new match, <kbd>Enter</kbd> continue.</div>
+    </section>
+  </aside>
+</main>
+
+<section id="howto" class="card">
+  <h3>How to play</h3>
+  <ul>
+    <li><b>Goal:</b> after all 16 stones, the team whose stone is closest to the <b>button</b> (centre of the house) scores 1 point for each of its stones closer than the opponent's best. Only stones inside the house count.</li>
+    <li><b>Match:</b> 10 ends, 8 stones per team per end, alternating throws. First throw alternates each end, so the last-stone advantage ("hammer") swaps. Tied after 10? Extra ends decide it.</li>
+    <li><b>Aim &amp; weight:</b> the dotted line previews the stone's path and stopping point. Light power = guard, medium = draw into the house, heavy = takeout.</li>
+    <li><b>Curl:</b> choose left / straight / right spin before throwing; the stone bends more as it slows, so aim off-line and let it curl in.</li>
+    <li><b>Sweep:</b> hold while your stone slides to make it go farther and curl less — rescue a light draw or hold a line.</li>
+    <li><b>Out of play:</b> stones stopping before the hog line, crossing the back line, or leaving the sheet are removed.</li>
+    <li><b>Shot stone:</b> the dashed ring marks the stone currently counting. Knock it out, freeze to it, or draw around the guards.</li>
+    <li><b>Controls:</b> mouse or touch to aim/throw/sweep; keyboard <b>Left/Right arrows</b> aim, <kbd>Space</kbd> charge &amp; release, <kbd>Q</kbd>/<kbd>W</kbd>/<kbd>E</kbd> spin, <kbd>S</kbd> sweep, <kbd>R</kbd> restart.</li>
+  </ul>
+</section>
+
+<footer>Curling Clash · static HTML/CSS/JS · no downloads, no network, works offline</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
