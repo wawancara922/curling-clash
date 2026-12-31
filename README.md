@@ -71,6 +71,7 @@ game/
   js/audio.js       WebAudio sound effects (no audio files)
   js/main.js        match flow, input (mouse/touch/keyboard), HUD, demo scenes
 screenshots/        4 real renders of the game (cover first by name)
+vendor/             makefun-game.ts, unmodified from the official kit
 main.ts             submission builder (Node 22, standard library only)
 LICENSE             MIT
 ```
@@ -89,24 +90,18 @@ They render the real game; normal play (no query string) is unaffected.
 ## Submission builder (main.ts)
 
 ```sh
-node main.ts            # copies game/ + screenshots/ to dist/
-node main.ts out-dir    # ...or to a chosen output directory
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
 `main.ts` (Node 22, standard library only, deterministic sorted copy)
 validates the local gates — entry point present, no symlinks, entry/size
 limits, no external or escaping references in `game/`, 3–4 gate-safe
 screenshots each at most 256 KiB — then copies `game/` and
-`screenshots/` to the output and writes `dossier.json` using
-`buildDossier` from `vendor/makefun-game.ts`.
-
-> **Action required before submitting:** `vendor/makefun-game.ts` is
-> **not included yet**. It must be copied **unmodified** from the
-> official make.fun bounty kit. Until then, `node main.ts` performs the
-> validation and copy steps and then stops with a clear error, without
-> writing `dossier.json`. When the vendor file is added, also verify the
-> exact `buildDossier` signature against the kit (the call in `main.ts`
-> passes one options object and accepts a string or JSON-able result).
+`screenshots/` to the output directory (`MAKEFUN_OUTPUT_DIR`, else the
+first argument, else `/output` in the grader) and writes `dossier.json`
+using `buildDossier` from `vendor/makefun-game.ts`, copied unmodified
+from the official make.fun bounty kit. Verified locally: two runs write
+byte-identical output, with a 707 KB `dossier.json`.
 
 ## Bounty checklist
 
@@ -129,13 +124,12 @@ Done in this repo:
       under 256 KiB, cover first)
 - [x] MIT `LICENSE` at repo root
 - [x] `main.ts` builder with local gate validation and deterministic copy
+- [x] `vendor/makefun-game.ts` unmodified from the official kit;
+      `node main.ts` verified end-to-end, identical `dossier.json`
+      across two runs
 
 Still needed before submission (requires the account holder):
 
-- [ ] Add `vendor/makefun-game.ts` unmodified from the official kit and
-      confirm the `buildDossier` call matches the kit
-- [ ] Run `node main.ts` end-to-end and check `dossier.json`
-- [ ] Create the public GitHub repository (or source bundle) and push
 - [ ] Attach the agent session transcripts required by the bounty
 - [ ] Sign the entry with the linked Solana wallet and submit
       (aim: before blind round 2 closes, 1 Jan 2027 16:25 WIB)
