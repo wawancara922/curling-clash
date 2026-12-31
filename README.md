@@ -1,5 +1,9 @@
 # Curling Clash
 
+[![make.fun bounty](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+[![rank](https://make.fun/badge/best-curling-game-20261228-2125/wawancara922/curling-clash/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+[![reward](https://make.fun/badge/best-curling-game-20261228-2125/wawancara922/curling-clash/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+
 A complete curling match in the browser: top-down ice sheet, house and
 rings, 10 ends, 8 stones per team, an AI opponent, real curl, sweeping,
 takeouts, guards, draws and standard end scoring. Built for the make.fun
